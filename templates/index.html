@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ nombre }}</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="boton-nav activo" href="{% url 'index' %}">Inicio</a>
+            <a class="boton-nav" href="{% url 'videojuegos' %}">Videojuegos indie</a>
+        </nav>
+    </header>
+    <main class="contenedor">
+        <section class="perfil">
+            <div class="perfil-contenido">
+                <p class="etiqueta">PORTAFOLIO PERSONAL</p>
+                <h1 class="animate__animated animate__rubberBand">{{ nombre }}</h1>
+                <h2>{{ profesion }}</h2>
+                <p class="descripcion">Estudiante y desarrollador .</p>
+                <div class="datos-personales">
+                    <p><strong>Edad</strong><span>{{ edad }} años</span></p>
+                    <p><strong>Residencia</strong><span>{{ ciudad }}</span></p>
+                </div>
+                <a class="boton-principal" href="{% url 'videojuegos' %}">Explorar videojuegos <span>&rarr;</span></a>
+            </div>
+            <div class="perfil-imagen">
+                <img src="{% static foto %}" alt="Fotografia de {{ nombre }}">
+            </div>
+        </section>
+    </main>
+</body>
+</html>

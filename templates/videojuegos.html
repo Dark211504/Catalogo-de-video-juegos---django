@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videojuegos indie</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="boton-nav" href="{% url 'index' %}">Inicio</a>
+            <a class="boton-nav activo" href="{% url 'videojuegos' %}">Videojuegos indie</a>
+        </nav>
+    </header>
+
+    <main class="contenedor catalogo">
+        <div class="encabezado-seccion">
+            <p class="etiqueta">COLECCION PERSONAL</p>
+            <h1 class="animate__animated animate__flash">Catalogo de videojuegos indie</h1>
+            <p>Una seleccion de mundos, historias y desafios creados por estudios independientes.</p>
+        </div>
+
+        {% for item in lista %}
+            <article class="tarjeta-juego">
+                <img src="{% static item.portada %}" alt="Portada de {{ item.titulo }}">
+                <div class="juego-contenido">
+                    <p class="anio">{{ item.anio }}</p>
+                    <h2>{{ item.titulo }}</h2>
+                    <p class="desarrollador">{{ item.desarrollador }}</p>
+                    <p>{{ item.genero }}</p>
+                    <a class="boton-principal boton-juego" href="{{ item.enlace }}" target="_blank" rel="noopener noreferrer">
+                        Ver ficha en Steam <span>&rarr;</span>
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="mensaje-vacio">No hay videojuegos registrados.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>
